@@ -14,10 +14,15 @@ const js = withRulePrefix("@typescript-eslint", {
   "no-unsafe-member-access": "off",
 });
 
+const ts = withRulePrefix("@typescript-eslint", {
+  "consistent-type-imports": "error",
+});
+
 /** @type {Linter.Config[]} */
 export const typescriptConfig = [
   ...tseslint.configs.strictTypeChecked,
   { files: ["**/*.{cjs,js,jsx,mjs}"], rules: js },
+  { files: ["**/*.{cts,mts,ts,tsx}"], rules: ts },
   { languageOptions: { parserOptions: { projectService: true } } },
   { rules: all },
 ];
